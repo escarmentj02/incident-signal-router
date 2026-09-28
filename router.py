@@ -8,7 +8,10 @@ PRIORITY_POINTS = {"critical": 5, "high": 3, "medium": 1, "low": 0}
 
 
 def parse_time(value):
-    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+    moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if moment.tzinfo is None:
+        raise ValueError("timestamp must include a timezone")
+    return moment.astimezone(timezone.utc)
 
 
 def bucket_start(moment):

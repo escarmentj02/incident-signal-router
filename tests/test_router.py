@@ -1,5 +1,5 @@
 import unittest
-from router import summarize
+from router import parse_time, summarize
 
 
 class RouterTests(unittest.TestCase):
@@ -10,6 +10,10 @@ class RouterTests(unittest.TestCase):
         ])
         self.assertEqual(incidents[0]["severity"], "SEV-1")
         self.assertEqual(incidents[0]["alert_count"], 2)
+
+    def test_rejects_timestamp_without_timezone(self):
+        with self.assertRaisesRegex(ValueError, "timezone"):
+            parse_time("2026-08-06T12:01:00")
 
 
 if __name__ == "__main__":
