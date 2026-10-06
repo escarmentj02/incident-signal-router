@@ -30,6 +30,8 @@ def classify(score):
 def summarize(alerts):
     groups = defaultdict(list)
     for alert in alerts:
+        if not alert.get("service"):
+            raise ValueError("alert service is required")
         moment = parse_time(alert["timestamp"])
         groups[(alert["service"], bucket_start(moment))].append(alert)
 

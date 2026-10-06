@@ -15,6 +15,10 @@ class RouterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "timezone"):
             parse_time("2026-08-06T12:01:00")
 
+    def test_rejects_alert_without_service(self):
+        with self.assertRaisesRegex(ValueError, "service is required"):
+            summarize([{"timestamp": "2026-08-06T12:01:00Z"}])
+
 
 if __name__ == "__main__":
     unittest.main()
