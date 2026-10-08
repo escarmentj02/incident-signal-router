@@ -32,6 +32,8 @@ def summarize(alerts):
     for alert in alerts:
         if not alert.get("service"):
             raise ValueError("alert service is required")
+        if alert.get("priority", "low") not in PRIORITY_POINTS:
+            raise ValueError("alert priority is invalid")
         moment = parse_time(alert["timestamp"])
         groups[(alert["service"], bucket_start(moment))].append(alert)
 

@@ -19,6 +19,10 @@ class RouterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "service is required"):
             summarize([{"timestamp": "2026-08-06T12:01:00Z"}])
 
+    def test_rejects_unknown_alert_priority(self):
+        with self.assertRaisesRegex(ValueError, "priority is invalid"):
+            summarize([{"timestamp": "2026-08-06T12:01:00Z", "service": "api", "priority": "urgent"}])
+
 
 if __name__ == "__main__":
     unittest.main()
