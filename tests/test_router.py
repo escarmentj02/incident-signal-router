@@ -23,6 +23,10 @@ class RouterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "priority is invalid"):
             summarize([{"timestamp": "2026-08-06T12:01:00Z", "service": "api", "priority": "urgent"}])
 
+    def test_accepts_case_insensitive_alert_priorities(self):
+        incidents = summarize([{"timestamp": "2026-08-06T12:01:00Z", "service": "api", "priority": "CRITICAL"}])
+        self.assertEqual(incidents[0]["severity"], "SEV-2")
+
 
 if __name__ == "__main__":
     unittest.main()

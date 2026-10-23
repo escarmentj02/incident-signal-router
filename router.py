@@ -32,14 +32,15 @@ def summarize(alerts):
     for alert in alerts:
         if not alert.get("service"):
             raise ValueError("alert service is required")
-        if alert.get("priority", "low") not in PRIORITY_POINTS:
+        priority = alert.get("priority", "low")
+        if not isinstance(priority, str) or priority.lower() not in PRIORITY_POINTS:
             raise ValueError("alert priority is invalid")
         moment = parse_time(alert["timestamp"])
         groups[(alert["service"], bucket_start(moment))].append(alert)
 
     incidents = []
     for (service, start), grouped in sorted(groups.items()):
-        score = sum(PRIORITY_POINTS.get(a.get("priority", "low"), 0) for a in grouped)
+        score = sum(PRIORITY_POINTS[a.get("priority", "low").lower()] for a in grouped)
         score += 3 if any(a.get("customer_impact") for a in grouped) else 0
         severity, action = classify(score)
         incidents.append({
