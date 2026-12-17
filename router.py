@@ -30,7 +30,8 @@ def classify(score):
 def summarize(alerts):
     groups = defaultdict(list)
     for alert in alerts:
-        if not alert.get("service"):
+        service = alert.get("service")
+        if not isinstance(service, str) or not service.strip():
             raise ValueError("alert service is required")
         priority = alert.get("priority", "low")
         if not isinstance(priority, str) or priority.lower() not in PRIORITY_POINTS:
