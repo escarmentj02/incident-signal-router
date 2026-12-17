@@ -8,6 +8,8 @@ PRIORITY_POINTS = {"critical": 5, "high": 3, "medium": 1, "low": 0}
 
 
 def parse_time(value):
+    if not isinstance(value, str):
+        raise ValueError("alert timestamp must be an ISO 8601 string")
     moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if moment.tzinfo is None:
         raise ValueError("timestamp must include a timezone")
@@ -36,7 +38,7 @@ def summarize(alerts):
         priority = alert.get("priority", "low")
         if not isinstance(priority, str) or priority.lower() not in PRIORITY_POINTS:
             raise ValueError("alert priority is invalid")
-        moment = parse_time(alert["timestamp"])
+        moment = parse_time(alert.get("timestamp"))
         groups[(alert["service"], bucket_start(moment))].append(alert)
 
     incidents = []
